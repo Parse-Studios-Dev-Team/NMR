@@ -1,0 +1,32 @@
+{
+  "shop": "cleaning",
+  "period_end": "2026-07-31",
+  "bank_ending": "64660.59",
+  "authorized_books": "64660.59",
+  "rows": [
+    {
+      "payee": "Fake Cleaning Crew",
+      "amount": "49900.59",
+      "occurred_on": "2026-07-09",
+      "posted_on": "2026-07-09"
+    },
+    {
+      "payee": "Fake Cleaning Supplies",
+      "amount": "14660.00",
+      "occurred_on": "2026-07-20",
+      "posted_on": "2026-07-20"
+    },
+    {
+      "payee": "Fake Cleaning No Post Date",
+      "amount": "100.00",
+      "occurred_on": "2026-07-18",
+      "posted_on": null
+    },
+    {
+      "payee": "Fake Cleaning August Only",
+      "amount": "15.00",
+      "occurred_on": "2026-08-02",
+      "posted_on": "2026-08-02"
+    }
+  ]
+}

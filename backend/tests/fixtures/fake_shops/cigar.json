@@ -1,0 +1,32 @@
+{
+  "shop": "cigar",
+  "period_end": "2026-07-31",
+  "bank_ending": "66080.18",
+  "authorized_books": "64501.61",
+  "rows": [
+    {
+      "payee": "Fake Cigar Supply",
+      "amount": "40000.18",
+      "occurred_on": "2026-07-10",
+      "posted_on": "2026-07-10"
+    },
+    {
+      "payee": "Fake Cigar Wholesale",
+      "amount": "26080.00",
+      "occurred_on": "2026-07-22",
+      "posted_on": "2026-07-22"
+    },
+    {
+      "payee": "Fake Cigar Posts In August",
+      "amount": "-1578.57",
+      "occurred_on": "2026-07-31",
+      "posted_on": "2026-08-01"
+    },
+    {
+      "payee": "Fake Cigar August Only",
+      "amount": "25.00",
+      "occurred_on": "2026-08-03",
+      "posted_on": "2026-08-03"
+    }
+  ]
+}

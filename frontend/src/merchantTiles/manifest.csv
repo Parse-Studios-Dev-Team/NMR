@@ -1,0 +1,72 @@
+slug,merchant,aliases,tile_32,tile_64,tile_kind
+tesla-supercharger,Tesla Supercharger,Tesla Supercharger | TESLA SUPERCHARGER | Tesla Supercharging,tiles/32/tesla-supercharger.png,tiles/64/tesla-supercharger.png,app-icon
+tesla,Tesla,Tesla | TESLA | TESLA MOTORS,tiles/32/tesla.png,tiles/64/tesla.png,app-icon
+publix,Publix,Publix | PUBLIX | PUBLIX SUPER MARKETS,tiles/32/publix.png,tiles/64/publix.png,app-icon
+circle-k,Circle K,Circle K | CIRCLE K | BP/Circle K | BP / Circle K | BP/CIRCLE K,tiles/32/circle-k.png,tiles/64/circle-k.png,app-icon
+amazon,Amazon,Amazon | AMAZON | Amazon Marketplace | Amazon Prime | AMAZON MARKETPLACE | AMAZON PRIME | AMZN | AMAZON.COM,tiles/32/amazon.png,tiles/64/amazon.png,app-icon
+wawa,Wawa,Wawa | WAWA,tiles/32/wawa.png,tiles/64/wawa.png,app-icon
+the-water-station,The Water Station,The Water Station | WATER STATION | THE WATER STATION,tiles/32/the-water-station.png,tiles/64/the-water-station.png,official-compact
+whole-foods,Whole Foods,Whole Foods | WHOLE FOODS | WHOLEFDS | WHOLE FOODS MARKET,tiles/32/whole-foods.png,tiles/64/whole-foods.png,app-icon
+jeffs-bagel-run,Jeff's Bagel Run,Jeff's Bagel Run | JEFF'S BAGEL RUN | JEFFS BAGEL RUN,tiles/32/jeffs-bagel-run.png,tiles/64/jeffs-bagel-run.png,app-icon
+steak-n-shake,Steak n Shake,Steak n Shake | Steak 'n Shake | STEAK N SHAKE | STEAK 'N SHAKE | STEAKNSHAKE,tiles/32/steak-n-shake.png,tiles/64/steak-n-shake.png,app-icon
+walgreens,Walgreens,Walgreens | WALGREENS | WALGREEN,tiles/32/walgreens.png,tiles/64/walgreens.png,app-icon
+bp,BP,BP | BP AMOCO | BPme | BP.COM,tiles/32/bp.png,tiles/64/bp.png,official-compact
+costco,Costco,Costco | COSTCO | COSTCO WHSE,tiles/32/costco.png,tiles/64/costco.png,app-icon
+target,Target,Target | TARGET,tiles/32/target.png,tiles/64/target.png,official-compact
+cvs,CVS,CVS | CVS PHARMACY | CVS/PHARMACY,tiles/32/cvs.png,tiles/64/cvs.png,app-icon
+7-eleven,7-Eleven,7-Eleven | 7 ELEVEN | 7-ELEVEN | 7ELEVEN,tiles/32/7-eleven.png,tiles/64/7-eleven.png,app-icon
+chipotle,Chipotle,Chipotle | CHIPOTLE,tiles/32/chipotle.png,tiles/64/chipotle.png,app-icon
+jersey-mikes,Jersey Mike's,Jersey Mike's | JERSEY MIKE'S | JERSEY MIKES,tiles/32/jersey-mikes.png,tiles/64/jersey-mikes.png,app-icon
+chick-fil-a,Chick-fil-A,Chick-fil-A | CHICK-FIL-A | CHICKFILA | CHICK FIL A,tiles/32/chick-fil-a.png,tiles/64/chick-fil-a.png,app-icon
+starbucks,Starbucks,Starbucks | STARBUCKS,tiles/32/starbucks.png,tiles/64/starbucks.png,app-icon
+jack-in-the-box,Jack in the Box,Jack in the Box | JACK IN THE BOX | JACKINTHEBOX,tiles/32/jack-in-the-box.png,tiles/64/jack-in-the-box.png,app-icon
+harvard-cafe,Harvard Cafe,Harvard Cafe | HARVARD CAFE | HARVARD CAFÉ,tiles/32/harvard-cafe.png,tiles/64/harvard-cafe.png,badge-no-logo
+fiesta-cancun,Fiesta Cancun,Fiesta Cancun | FIESTA CANCUN | FIESTA CANCÚN,tiles/32/fiesta-cancun.png,tiles/64/fiesta-cancun.png,app-icon
+brusters,Bruster's Real Ice Cream,Bruster's Real Ice Cream | Bruster's | BRUSTER'S | BRUSTERS,tiles/32/brusters.png,tiles/64/brusters.png,app-icon
+kellys-homemade-ice-cream,Kelly's Homemade Ice Cream,Kelly's Homemade Ice Cream | KELLY'S HOMEMADE ICE CREAM | KELLYS HOMEMADE,tiles/32/kellys-homemade-ice-cream.png,tiles/64/kellys-homemade-ice-cream.png,official-compact
+philly-pretzel-factory,Philly Pretzel Factory,Philly Pretzel Factory | PHILLY PRETZEL FACTORY | PHILLY PRETZEL,tiles/32/philly-pretzel-factory.png,tiles/64/philly-pretzel-factory.png,app-icon
+victorious-oyster,Victorious Oyster,Victorious Oyster | Victorio's Oyster | VICTORIOUS OYSTER | VICTORIO'S,tiles/32/victorious-oyster.png,tiles/64/victorious-oyster.png,badge
+petco,Petco,Petco | PETCO,tiles/32/petco.png,tiles/64/petco.png,app-icon
+tj-maxx,TJ Maxx,TJ Maxx | T.J. Maxx | TJMAXX | T.J.MAXX,tiles/32/tj-maxx.png,tiles/64/tj-maxx.png,app-icon
+hobby-lobby,Hobby Lobby,Hobby Lobby | HOBBY LOBBY,tiles/32/hobby-lobby.png,tiles/64/hobby-lobby.png,app-icon
+sally-beauty,Sally Beauty,Sally Beauty | SALLY BEAUTY | SALLY BEAUTY SUPPLY,tiles/32/sally-beauty.png,tiles/64/sally-beauty.png,app-icon
+total-wine,Total Wine,Total Wine | TOTAL WINE | TOTAL WINE & MORE | TOTAL WINE AND MORE,tiles/32/total-wine.png,tiles/64/total-wine.png,app-icon
+brightlight-books,Brightlight Books,Brightlight Books | BrightLight Books | BRIGHTLIGHT BOOKS,tiles/32/brightlight-books.png,tiles/64/brightlight-books.png,badge
+spark-smoke-shop,Spark Smoke Shop,Spark Smoke Shop | SPARK SMOKE SHOP | SPARK SMOKE,tiles/32/spark-smoke-shop.png,tiles/64/spark-smoke-shop.png,badge-no-logo
+apple,Apple,Apple | Apple.com | APPLE.COM | APPLE | iCloud+ | iCloud | ICLOUD+ | ICLOUD | AppleCare+ | APPLECARE+ | APPLE CARE,tiles/32/apple.png,tiles/64/apple.png,official-compact
+spotify,Spotify,Spotify | SPOTIFY,tiles/32/spotify.png,tiles/64/spotify.png,app-icon
+expressvpn,ExpressVPN,ExpressVPN | EXPRESSVPN | EXPRESS VPN,tiles/32/expressvpn.png,tiles/64/expressvpn.png,app-icon
+x-premium,X Premium,X Premium | X PREMIUM | TWITTER BLUE | X.COM PREMIUM,tiles/32/x-premium.png,tiles/64/x-premium.png,app-icon
+claude-pro,Claude Pro,Claude Pro | CLAUDE PRO | ANTHROPIC | CLAUDE.AI,tiles/32/claude-pro.png,tiles/64/claude-pro.png,app-icon
+cursor,Cursor,Cursor | CURSOR | CURSOR.COM,tiles/32/cursor.png,tiles/64/cursor.png,official-compact
+squarespace,Squarespace,Squarespace | SQUARESPACE,tiles/32/squarespace.png,tiles/64/squarespace.png,app-icon
+distrokid,DistroKid,DistroKid | DISTROKID,tiles/32/distrokid.png,tiles/64/distrokid.png,app-icon
+roku,The Roku Channel,The Roku Channel | Roku | ROKU | ROKU CHANNEL,tiles/32/roku.png,tiles/64/roku.png,app-icon
+nintendo,Nintendo,Nintendo | NINTENDO | NINTENDO ESHOP,tiles/32/nintendo.png,tiles/64/nintendo.png,app-icon
+verizon,Verizon,Verizon | VERIZON | VERIZON WIRELESS | VZW,tiles/32/verizon.png,tiles/64/verizon.png,app-icon
+spectrum,Spectrum,Spectrum | SPECTRUM | CHARTER SPECTRUM | CHARTER COMM,tiles/32/spectrum.png,tiles/64/spectrum.png,app-icon
+duke-energy,Duke Energy,Duke Energy | DUKE ENERGY | DUKE ENERGY FL,tiles/32/duke-energy.png,tiles/64/duke-energy.png,app-icon
+state-farm,Acme Insurance,Acme Insurance | ACME INSURANCE,tiles/32/state-farm.png,tiles/64/state-farm.png,app-icon
+acme-auto,Acme Auto,Acme Auto | ACME AUTO,tiles/32/acme-auto.png,tiles/64/acme-auto.png,app-icon
+capital-one,Acme Card,Acme Card | ACME CARD,tiles/32/capital-one.png,tiles/64/capital-one.png,app-icon
+acme-loan,Acme Loan,Acme Loan | ACME LOAN,tiles/32/acme-loan.png,tiles/64/acme-loan.png,official-compact
+bank-of-america,Acme Bank,Acme Bank | ACME BANK | ACME BANK ATM,tiles/32/bank-of-america.png,tiles/64/bank-of-america.png,app-icon
+cash-app,Cash App,Cash App | CASH APP | CASHAPP | SQUARE INC CASH APP,tiles/32/cash-app.png,tiles/64/cash-app.png,app-icon
+zelle,Zelle,Zelle | ZELLE,tiles/32/zelle.png,tiles/64/zelle.png,official-compact
+robinhood,Robinhood,Robinhood | ROBINHOOD,tiles/32/robinhood.png,tiles/64/robinhood.png,app-icon
+sunpass,SunPass,SunPass | SUNPASS | SUN PASS,tiles/32/sunpass.png,tiles/64/sunpass.png,app-icon
+seminole-county,Seminole County,Seminole County | SEMINOLE COUNTY | SEMINOLE COUNTY FL,tiles/32/seminole-county.png,tiles/64/seminole-county.png,badge
+transfer,GENERIC: Transfer,Transfer | transfer | xfer | wire transfer,tiles/generic/32/transfer.png,tiles/generic/64/transfer.png,generic
+payroll-income,GENERIC: Payroll/Income,Payroll/Income | payroll | direct deposit | salary | income | paycheck,tiles/generic/32/payroll-income.png,tiles/generic/64/payroll-income.png,generic
+person-to-person,GENERIC: Person-to-person,Person-to-person | p2p | venmo person | friends and family,tiles/generic/32/person-to-person.png,tiles/generic/64/person-to-person.png,generic
+cash-atm,GENERIC: Cash/ATM,Cash/ATM | atm | cash withdrawal | cash,tiles/generic/32/cash-atm.png,tiles/generic/64/cash-atm.png,generic
+haircut,GENERIC: Haircut,Haircut | haircut | barber | salon,tiles/generic/32/haircut.png,tiles/generic/64/haircut.png,generic
+medical,GENERIC: Medical,Medical | medical | doctor | pharmacy generic | hospital | Health | health | Medication | Healthcare,tiles/generic/32/medical.png,tiles/generic/64/medical.png,generic
+rent-housing,GENERIC: Rent/Housing,Rent/Housing | rent | housing | landlord,tiles/generic/32/rent-housing.png,tiles/generic/64/rent-housing.png,generic
+utilities,GENERIC: Utilities,Utilities | utilities | utility | electric | water bill | gas bill,tiles/generic/32/utilities.png,tiles/generic/64/utilities.png,generic
+fuel,GENERIC: Fuel,Fuel | fuel | gas station | gasoline | Vehicle | vehicle,tiles/generic/32/fuel.png,tiles/generic/64/fuel.png,generic
+groceries,GENERIC: Groceries,Groceries | groceries | grocery,tiles/generic/32/groceries.png,tiles/generic/64/groceries.png,generic
+dining,GENERIC: Dining,Dining | dining | restaurant | food,tiles/generic/32/dining.png,tiles/generic/64/dining.png,generic
+subscription,GENERIC: Subscription,Subscription | subscription | saas | recurring | Entertainment | entertainment | Subscriptions,tiles/generic/32/subscription.png,tiles/generic/64/subscription.png,generic
+fees,GENERIC: Fees,Fees | fee | fees | bank fee | Bank Fees | service charge,tiles/generic/32/fees.png,tiles/generic/64/fees.png,generic
+other,GENERIC: Other,Other | other | misc | miscellaneous,tiles/generic/32/other.png,tiles/generic/64/other.png,generic

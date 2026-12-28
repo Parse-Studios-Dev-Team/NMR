@@ -1,0 +1,49 @@
+# Shared by Louis gate env. Sourced, not executed.
+# Reads selected keys from a dotenv file without sourcing it. Never prints values.
+# Input: _REPO_DOTENV_FILE (path). Output: _DOTENV_NMR_PRIVACY_GATE,
+# _DOTENV_NMR_HOUSEHOLD_ACCOUNT_IDS (empty when absent).
+
+_dotenv_trim() {
+  local v="$1"
+  v="${v#"${v%%[![:space:]]*}"}"
+  v="${v%"${v##*[![:space:]]}"}"
+  printf '%s' "$v"
+}
+
+_dotenv_unquote() {
+  local v="$1"
+  v="$(_dotenv_trim "$v")"
+  if [[ ${#v} -ge 2 && ${v:0:1} == '"' && ${v:${#v}-1:1} == '"' ]]; then
+    v="${v:1:${#v}-2}"
+  elif [[ ${#v} -ge 2 && ${v:0:1} == "'" && ${v:${#v}-1:1} == "'" ]]; then
+    v="${v:1:${#v}-2}"
+  fi
+  printf '%s' "$v"
+}
+
+_louis_effective_privacy_gate() {
+  local raw="$(_dotenv_trim "$1")"
+  raw="$(printf '%s' "$raw" | tr '[:upper:]' '[:lower:]')"
+  case "$raw" in
+    on | off | partial | full) printf '%s' "$raw" ;;
+    *) printf '%s' "on" ;;
+  esac
+}
+
+_DOTENV_NMR_PRIVACY_GATE=""
+_DOTENV_NMR_HOUSEHOLD_ACCOUNT_IDS=""
+
+if [[ -n "${_REPO_DOTENV_FILE:-}" && -f "$_REPO_DOTENV_FILE" ]]; then
+  while IFS= read -r _dotenv_line || [[ -n "$_dotenv_line" ]]; do
+    _dotenv_line="${_dotenv_line%%$'\r'}"
+    [[ "$_dotenv_line" =~ ^[[:space:]]*# ]] && continue
+    [[ "$_dotenv_line" =~ ^[[:space:]]*$ ]] && continue
+    if [[ "$_dotenv_line" =~ ^[[:space:]]*(export[[:space:]]+)?NMR_PRIVACY_GATE=(.*)$ ]]; then
+      _DOTENV_NMR_PRIVACY_GATE="$(_dotenv_unquote "${BASH_REMATCH[2]}")"
+      continue
+    fi
+    if [[ "$_dotenv_line" =~ ^[[:space:]]*(export[[:space:]]+)?NMR_HOUSEHOLD_ACCOUNT_IDS=(.*)$ ]]; then
+      _DOTENV_NMR_HOUSEHOLD_ACCOUNT_IDS="$(_dotenv_unquote "${BASH_REMATCH[2]}")"
+    fi
+  done < "$_REPO_DOTENV_FILE"
+fi

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-mood="day" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light only" />
+    <title>No More Regret</title>
+    <script>
+      (function () {
+        var PREFIX = "nmr-theme:";
+        var mood = "day";
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var key = localStorage.key(i);
+            if (!key || key.indexOf(PREFIX) !== 0) continue;
+            var value = localStorage.getItem(key);
+            if (value === "day" || value === "sunset") {
+              mood = value;
+            } else {
+              try { localStorage.setItem(key, "day"); } catch (err) {}
+            }
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute("data-mood", mood);
+        document.documentElement.setAttribute("data-theme", "light");
+      })();
+    </script>
+    <style>
+      :root, html, body { color-scheme: light only !important; }
+      html, body { background: #FFFDF8; color: #00092B; }
+      html[data-mood="sunset"], html[data-mood="sunset"] body { background: #FFF8EF; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

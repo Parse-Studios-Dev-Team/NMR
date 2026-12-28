@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.venv/
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local env
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*.bak
+
+# Build
+dist/
+build/
+*.log
+
+# Database dumps (NMR-348). Never commit ledger backups.
+backups/
+# Stranger compose log mount. The lab uses ~/Library/Logs/nmr instead.
+logs/
+secrets/
+# Backup recipient certificate (public key only) is installed per machine, not committed.
+ops/backup/recipient/
+
+# Local remaining-month PDFs from scripts/export-remaining-month-pdf
+exports/
+
+# MCP agent feedback. Local JSONL only. Amounts, account numbers, and payees
+# are stripped before write. Do not commit the log.
+mcp-server/data/
+
+# Real household notes (NMR-478). Commit HOUSEHOLD.example.md only.
+mcp-server/accountant/HOUSEHOLD.local.md
+
+# Household terms for the public export. Never commit or ship this file.
+scripts/public-export.denylist.local
+# Extra local path exclusions for a public export. Never commit this file.
+scripts/public-export.exclude.local
+
+# Local financial files and key material. Committed sample fixtures stay tracked.
+*.pdf
+*.csv
+*.ofx
+*.qfx
+*.sqlite
+*.pem
+*.key
+!docs/samples/**
+!docs/samples/**/*
+# Ship manifest for bundled ledger tiles. Not a bank export.
+!frontend/src/merchantTiles/manifest.csv
+
+# local-dev embedding model + venv (NMR RAG)
+.models/
+backend/.venv-rag/

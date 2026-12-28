@@ -1,0 +1,17 @@
+# Gate runner: the backend under test plus pytest and the MCP client deps.
+# Built from <tree>/backend so the suite is the one that ships with that code.
+# git and openssl are required by backend tests (public export, CMS seals).
+# pytest runs as appuser. Root would make rotate_owner_agent execvp setpriv
+# and replace the pytest process.
+FROM python:3.12-slim
+WORKDIR /app
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git openssl \
+    && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt "mcp>=1.0.0,<2.0.0" "httpx>=0.28.0" "cryptography>=42.0.0" "langfuse>=4.7,<6"
+COPY . .
+RUN useradd -m appuser && chown -R appuser:appuser /app
+ENV PYTHONPATH=/app
+USER appuser
+CMD ["python", "-c", "print('use scripts/gate.sh')"]

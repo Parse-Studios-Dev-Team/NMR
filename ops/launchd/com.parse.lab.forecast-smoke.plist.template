@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Daily read-only forecast smoke against the lab backend (8010), 7:30 AM ET.
+     Installed by scripts/install-forecast-smoke-agent.sh; edit the template, not the copy. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.parse.lab.forecast-smoke</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/python3</string>
+    <string>@HOME@/parse-dev/smoke/bin/forecast_smoke.py</string>
+    <string>--out-dir</string>
+    <string>@HOME@/parse-dev/smoke</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>@HOME@/parse-dev/smoke/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>@HOME@/parse-dev/smoke/launchd.err.log</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

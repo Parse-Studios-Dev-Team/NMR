@@ -1,0 +1,40 @@
+# Shared by staff and outside-agent launchers. Sourced, not executed.
+# Caller exports NMR_SESSION_AUDIENCE (staff or outside) and may export NMR_PRIVACY_SCOPE.
+# Turns the privacy gate on. Never prints a value.
+if [[ -z "${NMR_SESSION_AUDIENCE:-}" ]]; then
+  echo "NMR_SESSION_AUDIENCE is required" >&2
+  exit 1
+fi
+if [[ "${NMR_SESSION_AUDIENCE}" == "owner" ]]; then
+  echo "refusing to force the privacy gate on for the owner session" >&2
+  exit 1
+fi
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+export NMR_PRIVACY_GATE="${NMR_PRIVACY_GATE:-on}"
+export NMR_PRIVACY_SCOPE="${NMR_PRIVACY_SCOPE:-$NMR_SESSION_AUDIENCE}"
+export PARSE_PRIVACY_ROOT="${PARSE_PRIVACY_ROOT:-$HOME/.parse-privacy}"
+export PARSE_VAULT_KEY_FILE="${PARSE_VAULT_KEY_FILE:-$PARSE_PRIVACY_ROOT/$NMR_PRIVACY_SCOPE.key}"
+if [[ -z "${PARSE_PIPELINE_ROOT:-}" || ! -f "$PARSE_PIPELINE_ROOT/pipeline/privacy/egress.py" ]]; then
+  echo "PARSE_PIPELINE_ROOT must point at a parse-langgraph-pipeline checkout" >&2
+  exit 1
+fi
+if [[ -z "${PARSE_VAULT_KEY:-}" && ! -f "$PARSE_VAULT_KEY_FILE" ]]; then
+  echo "privacy gate: no vault key (set PARSE_VAULT_KEY_FILE, mode 600); refusing to start" >&2
+  exit 1
+fi
+
+if [[ -x "$ROOT/.venv/bin/python" ]]; then
+  PYTHON="$ROOT/.venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
+  PYTHON="$(command -v python3)"
+else
+  echo "python3 is required" >&2
+  exit 1
+fi
+if ! "$PYTHON" -c "import cryptography" >/dev/null 2>&1; then
+  echo "privacy gate: python 'cryptography' is missing (pip install -r mcp-server/requirements.txt)" >&2
+  exit 1
+fi
+cd "$ROOT"

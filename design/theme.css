@@ -1,0 +1,177 @@
+/* NMR theme tokens — use these vars. Do not invent hex values. */
+/* Mode: light (paper) is the signed canvas for the next pass. Dark remains for header wordmark on navy. */
+
+:root,
+[data-theme="light"] {
+  --nmr-paper: #f7f3ea;
+  --nmr-surface: #ffffff;
+  --nmr-ink: #00092b;
+  --nmr-cream: #f8f1e1;
+  --nmr-pink: #fd2f80;
+  --nmr-yellow: #fcea07;
+  --nmr-teal: #0aa8a8;
+  --nmr-coral: #e04a32;
+  --nmr-muted: #6b7385;
+  --nmr-border: rgba(0, 9, 43, 0.08);
+  --nmr-border-quiet: rgba(0, 9, 43, 0.12);
+  --nmr-shadow: 0 8px 24px rgba(0, 9, 43, 0.06);
+  --nmr-shadow-card: 0 6px 18px rgba(0, 9, 43, 0.08);
+  --nmr-shadow-card-hover: 0 10px 24px rgba(0, 9, 43, 0.12);
+
+  --nmr-bg: var(--nmr-paper);
+  --nmr-card: var(--nmr-surface);
+  --nmr-text: var(--nmr-ink);
+  --nmr-text-muted: var(--nmr-muted);
+  --nmr-brand: var(--nmr-pink);
+  --nmr-attention: var(--nmr-yellow);
+  --nmr-income: var(--nmr-teal);
+  --nmr-expense: var(--nmr-coral);
+
+  --nmr-radius-sm: 8px;
+  --nmr-radius-md: 12px;
+  --nmr-radius-lg: 16px;
+  --nmr-space-1: 4px;
+  --nmr-space-2: 8px;
+  --nmr-space-3: 12px;
+  --nmr-space-4: 16px;
+  --nmr-space-5: 24px;
+  --nmr-space-6: 32px;
+
+  --nmr-font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --nmr-font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --nmr-text-xs: 12px/16px;
+  --nmr-text-sm: 14px/20px;
+  --nmr-text-md: 16px/24px;
+  --nmr-text-lg: 20px/28px;
+  --nmr-text-xl: 24px/32px;
+  --nmr-text-2xl: 32px/40px;
+  --nmr-weight-regular: 400;
+  --nmr-weight-medium: 500;
+  --nmr-weight-semibold: 600;
+  --nmr-weight-bold: 700;
+}
+
+[data-theme="dark"] {
+  --nmr-paper: #00092b;
+  --nmr-surface: #0a1638;
+  --nmr-ink: #f8f1e1;
+  --nmr-cream: #f8f1e1;
+  --nmr-pink: #fd2f80;
+  --nmr-yellow: #fcea07;
+  --nmr-teal: #00c8c8;
+  --nmr-coral: #ff5a3c;
+  --nmr-muted: #8a93a6;
+  --nmr-border: rgba(248, 241, 225, 0.1);
+  --nmr-shadow: none;
+  --nmr-shadow-card: none;
+  --nmr-shadow-card-hover: none;
+
+  --nmr-bg: var(--nmr-paper);
+  --nmr-card: var(--nmr-surface);
+  --nmr-text: var(--nmr-cream);
+  --nmr-text-muted: var(--nmr-muted);
+  --nmr-brand: var(--nmr-pink);
+  --nmr-attention: var(--nmr-yellow);
+  --nmr-income: var(--nmr-teal);
+  --nmr-expense: var(--nmr-coral);
+}
+
+body {
+  font-family: var(--nmr-font);
+  background: var(--nmr-bg);
+  color: var(--nmr-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.nmr-amount--income { color: var(--nmr-income); }
+.nmr-amount--expense { color: var(--nmr-expense); }
+.nmr-status--processing { color: var(--nmr-attention); font-style: italic; }
+.nmr-row--selected { box-shadow: inset 3px 0 0 var(--nmr-attention); }
+
+.nmr-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nmr-status-dot--processing {
+  background: var(--nmr-attention);
+}
+
+.nmr-status-dot--cleared {
+  background: var(--nmr-ink);
+}
+
+.nmr-month-field {
+  position: relative;
+}
+
+.nmr-month-field input[type="month"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.nmr-month-field__icon {
+  color: var(--nmr-ink);
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.nmr-wordmark,
+.nmr-wordmark img {
+  text-decoration: none;
+  font-style: normal;
+}
+
+.nmr-nav-item.active {
+  box-shadow: inset 3px 0 0 var(--nmr-attention);
+  color: var(--nmr-ink);
+}
+
+.nmr-nav-item.active .nmr-icon,
+.nmr-nav-item.active .nmr-icon svg {
+  color: var(--nmr-ink);
+}
+
+.nmr-page-title {
+  font-family: var(--nmr-font-display);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  font-optical-sizing: auto;
+}
+
+.nmr-hero-money {
+  font-family: var(--nmr-font-display);
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 500;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.nmr-row-amount {
+  font-family: var(--nmr-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.nmr-icon {
+  color: var(--nmr-ink);
+  flex-shrink: 0;
+}
+
+.nmr-icon--empty {
+  color: var(--nmr-ink);
+  opacity: 0.2;
+}

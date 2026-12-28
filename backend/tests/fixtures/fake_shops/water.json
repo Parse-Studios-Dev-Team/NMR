@@ -1,0 +1,32 @@
+{
+  "shop": "water",
+  "period_end": "2026-07-31",
+  "bank_ending": "12454.20",
+  "authorized_books": "12135.30",
+  "rows": [
+    {
+      "payee": "Fake Water Delivery",
+      "amount": "10000.00",
+      "occurred_on": "2026-07-06",
+      "posted_on": "2026-07-06"
+    },
+    {
+      "payee": "Fake Water Jugs",
+      "amount": "2454.20",
+      "occurred_on": "2026-07-21",
+      "posted_on": "2026-07-21"
+    },
+    {
+      "payee": "Fake Water Posts In August",
+      "amount": "-318.90",
+      "occurred_on": "2026-07-31",
+      "posted_on": "2026-08-01"
+    },
+    {
+      "payee": "Fake Water August Only",
+      "amount": "4.50",
+      "occurred_on": "2026-08-05",
+      "posted_on": "2026-08-05"
+    }
+  ]
+}

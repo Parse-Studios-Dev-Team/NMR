@@ -1,0 +1,49 @@
+{
+  "name": "NMR UI Theme",
+  "signedMode": "light",
+  "logo": {
+    "asset": "design/nmr-logo.svg",
+    "rule": "Use the traced SVG/PNG asset in the header only. Do not rebuild the wordmark in CSS.",
+    "lightHeader": "navy NO MORE + pink REGRET + yellow strike on paper",
+    "darkHeader": "cream NO MORE + pink REGRET + yellow strike on navy"
+  },
+  "fonts": {
+    "ui": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+    "display": ["Newsreader", "Iowan Old Style", "Palatino Linotype", "Palatino", "serif"],
+    "load": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap",
+    "doNotUse": ["Anton", "Impact", "comic", "techno display", "system-ui alone without Inter first"]
+  },
+  "modes": {
+    "light": {
+      "paper": "#F7F3EA",
+      "surface": "#FFFFFF",
+      "ink": "#00092B",
+      "cream": "#F8F1E1",
+      "pink": "#FD2F80",
+      "yellow": "#FCEA07",
+      "teal": "#0AA8A8",
+      "coral": "#E04A32",
+      "muted": "#6B7385"
+    },
+    "dark": {
+      "navy": "#00092B",
+      "surface": "#0A1638",
+      "cream": "#F8F1E1",
+      "pink": "#FD2F80",
+      "yellow": "#FCEA07",
+      "teal": "#00C8C8",
+      "coral": "#FF5A3C",
+      "muted": "#8A93A6"
+    }
+  },
+  "semantics": {
+    "brand": "pink",
+    "attention": "yellow",
+    "income": "teal",
+    "expense": "coral",
+    "note": "Pink is brand, never expense. Yellow is attention/Processing/selected, never income."
+  },
+  "mocks": {
+    "board": "design/nmr-theme-board-light.png"
+  }
+}

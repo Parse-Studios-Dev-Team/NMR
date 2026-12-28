@@ -1,0 +1,32 @@
+{
+  "shop": "alterations",
+  "period_end": "2026-07-31",
+  "bank_ending": "57890.84",
+  "authorized_books": "59277.16",
+  "rows": [
+    {
+      "payee": "Fake Alterations Counter",
+      "amount": "30000.00",
+      "occurred_on": "2026-07-08",
+      "posted_on": "2026-07-08"
+    },
+    {
+      "payee": "Fake Alterations Hem",
+      "amount": "27890.84",
+      "occurred_on": "2026-07-19",
+      "posted_on": "2026-07-19"
+    },
+    {
+      "payee": "Fake Alterations Posts In August",
+      "amount": "1386.32",
+      "occurred_on": "2026-07-28",
+      "posted_on": "2026-08-01"
+    },
+    {
+      "payee": "Fake Alterations August Only",
+      "amount": "-10.00",
+      "occurred_on": "2026-08-04",
+      "posted_on": "2026-08-04"
+    }
+  ]
+}

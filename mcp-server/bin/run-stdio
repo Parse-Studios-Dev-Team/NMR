@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(cd "$ROOT/.." && pwd)"
+
+if [[ -f "$REPO/.env" ]]; then
+  set -a; set +u
+  # shellcheck disable=SC1091
+  source "$REPO/.env"
+  set -u; set +a
+fi
+# .env is not the deployment. GET /health on the API is.
+unset NMR_DEPLOYMENT
+# .env cannot turn local reads on. Only bin/run-stdio-owner may unmask.
+unset NMR_LOCAL_READ
+unset NMR_MCP_TRANSPORT
+unset NMR_LOCAL_READ_ENTRY
+if [[ -z "${NMR_AGENT_SECRET:-}" ]]; then
+  NMR_AGENT_SECRET="$(security find-generic-password -s nmr-agent-secret -a nmr -w 2>/dev/null || true)"
+  export NMR_AGENT_SECRET
+fi
+
+export NMR_API_BASE_URL="${NMR_API_BASE_URL:-http://localhost:8010}"
+# Do not set NMR_SESSION_AUDIENCE. This launcher uses the automation viewer,
+# which stays masked. A human owner unmasks with their own agent secret.
+# shellcheck disable=SC1091
+source "$(dirname "$0")/_load-nmrv2-langfuse"
+if [[ -z "${NMR_AGENT_SECRET:-}" ]]; then
+  echo "NMR_AGENT_SECRET is required (set it in $REPO/.env)" >&2
+  exit 1
+fi
+
+# Vault directory for the privacy gate. Unset uses a mode-700 directory under
+# the home folder. A relative or empty value refuses to start. This launcher
+# does not unmask. A symlink is refused so chmod cannot follow it.
+if [[ -z "${PARSE_PRIVACY_ROOT:-}" ]]; then
+  if [[ -z "${HOME:-}" ]]; then
+    echo "PARSE_PRIVACY_ROOT is not set and HOME is empty. Set PARSE_PRIVACY_ROOT to an absolute directory (mode 700), for example export PARSE_PRIVACY_ROOT=\"\$HOME/.nmr/privacy\". Refusing to start." >&2
+    exit 1
+  fi
+  echo "PARSE_PRIVACY_ROOT is not set. Using \$HOME/.nmr/privacy (mode 700). Set PARSE_PRIVACY_ROOT to an absolute directory to choose another vault." >&2
+  export PARSE_PRIVACY_ROOT="${HOME}/.nmr/privacy"
+fi
+case "$PARSE_PRIVACY_ROOT" in
+  /*) ;;
+  *)
+    echo "PARSE_PRIVACY_ROOT must be an absolute directory. Example: export PARSE_PRIVACY_ROOT=\"\$HOME/.nmr/privacy\". Refusing to start." >&2
+    exit 1
+    ;;
+esac
+if [[ -L "$PARSE_PRIVACY_ROOT" ]]; then
+  echo "PARSE_PRIVACY_ROOT must be a real directory, not a symlink. Refusing to start." >&2
+  exit 1
+fi
+mkdir -p "$PARSE_PRIVACY_ROOT"
+if [[ -L "$PARSE_PRIVACY_ROOT" ]]; then
+  echo "PARSE_PRIVACY_ROOT must be a real directory, not a symlink. Refusing to start." >&2
+  exit 1
+fi
+chmod 700 "$PARSE_PRIVACY_ROOT"
+
+PYTHON="$ROOT/.venv/bin/python"
+if [[ ! -x "$PYTHON" ]]; then
+  echo "mcp-server/.venv is missing. Create it with: python3 -m venv mcp-server/.venv && mcp-server/.venv/bin/pip install -r mcp-server/requirements.txt (httpx is required)." >&2
+  exit 1
+fi
+if ! "$PYTHON" -c "import httpx" >/dev/null 2>&1; then
+  echo "mcp-server/.venv is missing httpx. Install requirements with: mcp-server/.venv/bin/pip install -r mcp-server/requirements.txt" >&2
+  exit 1
+fi
+
+cd "$ROOT"
+exec "$PYTHON" src/server.py

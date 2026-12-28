@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Owner stdio launcher for a personal install.
+# Reads the repo .env. Does not touch the macOS Keychain.
+# run-stdio stays the masked automation reader and does not set an audience.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(cd "$ROOT/.." && pwd)"
+
+if [[ -f "$REPO/.env" ]]; then
+  set -a; set +u
+  # shellcheck disable=SC1091
+  source "$REPO/.env"
+  set -u; set +a
+fi
+
+# .env is not the deployment. GET /health on the API is.
+unset NMR_DEPLOYMENT
+# Drop anything .env set, then this launcher is the only one that may unmask.
+# Local mode still fails closed until NMR_HOUSEHOLD_ACCOUNT_IDS is a non-empty
+# list and GET /health says personal. Do not put NMR_LOCAL_READ in .env.
+unset NMR_LOCAL_READ
+unset NMR_MCP_TRANSPORT
+unset NMR_LOCAL_READ_ENTRY
+export NMR_LOCAL_READ=stdio
+export NMR_MCP_TRANSPORT=stdio
+export NMR_LOCAL_READ_ENTRY=owner
+export NMR_API_BASE_URL="${NMR_API_BASE_URL:-http://localhost:8010}"
+export NMR_SESSION_AUDIENCE=owner
+OWNER_FILE="${NMR_OWNER_AGENT_SECRET_FILE:-$REPO/secrets/owner-agent-secret}"
+if [[ "${NMR_OWNER_AGENT_SECRET:-}" == "nmr-local-owner-agent-6d4f2a8c1e95b0" ]]; then
+  unset NMR_OWNER_AGENT_SECRET
+fi
+if [[ -z "${NMR_OWNER_AGENT_SECRET:-}" && -f "$OWNER_FILE" ]]; then
+  NMR_OWNER_AGENT_SECRET="$(tr -d '\n' < "$OWNER_FILE")"
+  export NMR_OWNER_AGENT_SECRET
+fi
+if [[ -z "${NMR_OWNER_AGENT_SECRET:-}" ]]; then
+  echo "NMR_OWNER_AGENT_SECRET is required (generated into $OWNER_FILE on first boot)" >&2
+  exit 1
+fi
+export NMR_AGENT_USER_SECRET="$NMR_OWNER_AGENT_SECRET"
+if [[ -z "${NMR_HANDLE_KEYS:-}${NMR_HANDLE_KEY_FILE:-}" ]]; then
+  echo "NMR_HANDLE_KEYS or NMR_HANDLE_KEY_FILE is required (set it in $REPO/.env)" >&2
+  exit 1
+fi
+
+PYTHON="$ROOT/.venv/bin/python"
+if [[ ! -x "$PYTHON" ]]; then
+  echo "mcp-server/.venv is missing. Create it with: python3 -m venv mcp-server/.venv && mcp-server/.venv/bin/pip install -r mcp-server/requirements.txt (httpx is required)." >&2
+  exit 1
+fi
+if ! "$PYTHON" -c "import httpx" >/dev/null 2>&1; then
+  echo "mcp-server/.venv is missing httpx. Install requirements with: mcp-server/.venv/bin/pip install -r mcp-server/requirements.txt" >&2
+  exit 1
+fi
+if [[ -z "${NMR_HOUSEHOLD_ACCOUNT_IDS:-}" ]]; then
+  echo "NMR_HOUSEHOLD_ACCOUNT_IDS is required for owner stdio. Set it in $REPO/.env to the household account ids, for example 11,12. Without it, local reads and writes stay closed." >&2
+  exit 1
+fi
+
+cd "$ROOT"
+exec "$PYTHON" src/server.py

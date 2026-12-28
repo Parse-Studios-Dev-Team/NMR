@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "contract": {
+    "normalize": "lowercase, treat each non-alphanumeric run as a token separator, collapse leftover whitespace",
+    "payroll_tokens": ["paycheck", "payroll", "salary"],
+    "payroll_phrases": ["direct deposit"],
+    "payroll_categories": ["income", "paycheck", "payroll"],
+    "non_payroll_tokens": [
+      "roommate",
+      "housemate",
+      "rent",
+      "split",
+      "share",
+      "payback",
+      "reimbursement",
+      "reimburse",
+      "repayment",
+      "refund",
+      "rebate",
+      "cashback",
+      "utilities",
+      "utility"
+    ],
+    "non_payroll_phrases": ["shared bill"],
+    "transfer_tokens": ["transfer"],
+    "income_category": "income",
+    "salary_match": "whole_word",
+    "outflows": "never classify as payroll",
+    "transfer_precedence": "transfer wins over payroll marks",
+    "explicit_override": "a stored income_type in payroll|bonus|shared_bill|transfer|other wins for an inflow"
+  },
+  "contract_matching_rules": {
+    "normalize": ["whitespace_normalize", "mixed_case", "punctuation_boundary"],
+    "payroll_tokens": ["paycheck_token", "payroll_token", "salary_whole_word"],
+    "payroll_phrases": ["direct_deposit_phrase"],
+    "payroll_categories": ["income_category", "paycheck_token", "payroll_token"],
+    "non_payroll_tokens": ["non_payroll_exclusion"],
+    "non_payroll_phrases": ["non_payroll_exclusion"],
+    "transfer_tokens": ["transfer_precedence"],
+    "income_category": ["income_category"],
+    "salary_match": ["salary_whole_word"],
+    "outflows": ["outflow_excluded"],
+    "transfer_precedence": ["transfer_precedence"],
+    "explicit_override": ["explicit_other_override"]
+  },
+  "matching_rules": [
+    "salary_whole_word",
+    "paycheck_token",
+    "payroll_token",
+    "direct_deposit_phrase",
+    "whitespace_normalize",
+    "mixed_case",
+    "punctuation_boundary",
+    "income_category",
+    "non_payroll_exclusion",
+    "outflow_excluded",
+    "transfer_precedence",
+    "explicit_other_override"
+  ],
+  "cases": [
+    {
+      "id": "salary_payee",
+      "amount": "2000.00",
+      "payee": "Salary",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": { "salary_whole_word": "positive" }
+    },
+    {
+      "id": "salary_category",
+      "amount": "2000.00",
+      "payee": "Acme",
+      "category": "Salary",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": { "salary_whole_word": "positive" }
+    },
+    {
+      "id": "salaryman_books_payee",
+      "amount": "15.00",
+      "payee": "Salaryman Books",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "salary_whole_word": "negative" }
+    },
+    {
+      "id": "salaryman_books_category",
+      "amount": "15.00",
+      "payee": "Corner shop",
+      "category": "Salaryman Books",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "salary_whole_word": "negative" }
+    },
+    {
+      "id": "paycheck_payee",
+      "amount": "2000.00",
+      "payee": "Paycheck",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": { "paycheck_token": "positive" }
+    },
+    {
+      "id": "paycheck_not_substring",
+      "amount": "15.00",
+      "payee": "Paycheckstub vendor",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "paycheck_token": "negative" }
+    },
+    {
+      "id": "acme_payroll",
+      "amount": "2000.00",
+      "payee": "Acme Payroll",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": { "payroll_token": "positive" }
+    },
+    {
+      "id": "payroll_not_substring",
+      "amount": "15.00",
+      "payee": "Payrolltax filing",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "payroll_token": "negative" }
+    },
+    {
+      "id": "direct_deposit_payee",
+      "amount": "2000.00",
+      "payee": "Direct deposit",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": { "direct_deposit_phrase": "positive" }
+    },
+    {
+      "id": "direct_deposit_category",
+      "amount": "2000.00",
+      "payee": "Acme",
+      "category": "Direct deposit",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": { "direct_deposit_phrase": "positive" }
+    },
+    {
+      "id": "indirect_deposit_not_payroll",
+      "amount": "40.00",
+      "payee": "Indirect deposit",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "direct_deposit_phrase": "negative" }
+    },
+    {
+      "id": "direct_deposits_plural_not_phrase",
+      "amount": "40.00",
+      "payee": "Direct deposits",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "direct_deposit_phrase": "negative" }
+    },
+    {
+      "id": "direct_deposit_three_spaces",
+      "amount": "2000.00",
+      "payee": "DIRECT   DEPOSIT",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": {
+        "direct_deposit_phrase": "positive",
+        "whitespace_normalize": "positive",
+        "mixed_case": "positive"
+      }
+    },
+    {
+      "id": "direct_deposit_tab",
+      "amount": "2000.00",
+      "payee": "Direct\tDeposit",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": {
+        "direct_deposit_phrase": "positive",
+        "whitespace_normalize": "positive"
+      }
+    },
+    {
+      "id": "direct_deposit_category_repeated_whitespace",
+      "amount": "2000.00",
+      "payee": "Acme",
+      "category": "DIRECT   DEPOSIT",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": { "whitespace_normalize": "positive" }
+    },
+    {
+      "id": "directdeposit_concatenated_not_payroll",
+      "amount": "40.00",
+      "payee": "DIRECTDEPOSIT",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "whitespace_normalize": "negative" }
+    },
+    {
+      "id": "salary_mixed_case",
+      "amount": "2000.00",
+      "payee": "SALARY",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": {
+        "salary_whole_word": "positive",
+        "mixed_case": "positive"
+      }
+    },
+    {
+      "id": "salaryman_books_mixed_case",
+      "amount": "15.00",
+      "payee": "SALARYMAN BOOKS",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": {
+        "salary_whole_word": "negative",
+        "mixed_case": "negative"
+      }
+    },
+    {
+      "id": "salary_trailing_period",
+      "amount": "2000.00",
+      "payee": "Salary.",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": { "punctuation_boundary": "positive" }
+    },
+    {
+      "id": "direct_deposit_hyphen",
+      "amount": "2000.00",
+      "payee": "Direct-Deposit",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": {
+        "direct_deposit_phrase": "positive",
+        "punctuation_boundary": "positive"
+      }
+    },
+    {
+      "id": "salaryman_trailing_period",
+      "amount": "15.00",
+      "payee": "Salaryman.",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": {
+        "salary_whole_word": "negative",
+        "punctuation_boundary": "negative"
+      }
+    },
+    {
+      "id": "income_category",
+      "amount": "2400.00",
+      "payee": "Acme Corp",
+      "category": "Income",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": {
+        "income_category": "positive",
+        "non_payroll_exclusion": "negative"
+      }
+    },
+    {
+      "id": "housemate_rent_split_under_income",
+      "amount": "850.00",
+      "payee": "Housemate Rent Split",
+      "category": "Income",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "non_payroll_exclusion": "positive" }
+    },
+    {
+      "id": "roommate_share_under_income",
+      "amount": "1200.00",
+      "payee": "Roommate share",
+      "category": "Income",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "non_payroll_exclusion": "positive" }
+    },
+    {
+      "id": "expense_reimbursement_under_income",
+      "amount": "180.00",
+      "payee": "Expense Reimbursement",
+      "category": "Income",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "non_payroll_exclusion": "positive" }
+    },
+    {
+      "id": "store_refund_under_income",
+      "amount": "65.00",
+      "payee": "Store Refund",
+      "category": "Income",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "non_payroll_exclusion": "positive" }
+    },
+    {
+      "id": "shared_bill_phrase_under_income",
+      "amount": "95.00",
+      "payee": "Shared Bill Utilities",
+      "category": "Income",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "non_payroll_exclusion": "positive" }
+    },
+    {
+      "id": "savings_transfer_under_income",
+      "amount": "400.00",
+      "payee": "Savings Transfer",
+      "category": "Income",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "transfer",
+      "expected_paycheck": false,
+      "covers": { "transfer_precedence": "positive" }
+    },
+    {
+      "id": "groceries_category",
+      "amount": "15.00",
+      "payee": "Starbucks",
+      "category": "Groceries",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "income_category": "negative" }
+    },
+    {
+      "id": "side_gig_other",
+      "amount": "15.00",
+      "payee": "Side gig",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "other",
+      "expected_paycheck": false,
+      "covers": { "paycheck_token": "negative" }
+    },
+    {
+      "id": "year_end_bonus",
+      "amount": "500.00",
+      "payee": "Year-end bonus",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "bonus",
+      "expected_paycheck": false,
+      "covers": { "payroll_token": "negative" }
+    },
+    {
+      "id": "outflow_paycheck_unclassified",
+      "amount": "-40.00",
+      "payee": "Paycheck",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": null,
+      "expected_paycheck": true,
+      "covers": { "outflow_excluded": "positive" }
+    },
+    {
+      "id": "zero_amount_salary_unclassified",
+      "amount": "0.00",
+      "payee": "Salary",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": null,
+      "expected_paycheck": true,
+      "covers": { "outflow_excluded": "positive" }
+    },
+    {
+      "id": "inflow_paycheck_still_payroll",
+      "amount": "2000.00",
+      "payee": "PAYCHECK ACME",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": {
+        "paycheck_token": "positive",
+        "outflow_excluded": "negative",
+        "mixed_case": "positive"
+      }
+    },
+    {
+      "id": "transfer_category_beats_salary",
+      "amount": "40.00",
+      "payee": "Salary",
+      "category": "Transfer",
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "transfer",
+      "expected_paycheck": true,
+      "covers": { "transfer_precedence": "positive" }
+    },
+    {
+      "id": "transfer_account_beats_salary",
+      "amount": "40.00",
+      "payee": "Salary",
+      "category": null,
+      "transfer_account_id": 2,
+      "income_type": null,
+      "expected_income_type": "transfer",
+      "expected_paycheck": true,
+      "covers": { "transfer_precedence": "positive" }
+    },
+    {
+      "id": "salary_without_transfer_is_payroll",
+      "amount": "2000.00",
+      "payee": "Monthly salary",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": {
+        "salary_whole_word": "positive",
+        "transfer_precedence": "negative"
+      }
+    },
+    {
+      "id": "explicit_other_overrides_salary",
+      "amount": "2000.00",
+      "payee": "Salary",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": "other",
+      "expected_income_type": "other",
+      "expected_paycheck": true,
+      "js": false,
+      "covers": { "explicit_other_override": "positive" }
+    },
+    {
+      "id": "explicit_shared_bill_overrides_salary",
+      "amount": "1200.00",
+      "payee": "Salary share",
+      "category": "Salary",
+      "transfer_account_id": null,
+      "income_type": "shared_bill",
+      "expected_income_type": "shared_bill",
+      "expected_paycheck": true,
+      "js": false,
+      "covers": { "explicit_other_override": "positive" }
+    },
+    {
+      "id": "null_type_salary_is_not_an_override",
+      "amount": "2000.00",
+      "payee": "Acme salary",
+      "category": null,
+      "transfer_account_id": null,
+      "income_type": null,
+      "expected_income_type": "payroll",
+      "expected_paycheck": true,
+      "covers": { "explicit_other_override": "negative" }
+    }
+  ]
+}

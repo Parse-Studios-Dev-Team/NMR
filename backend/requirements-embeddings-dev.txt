@@ -1,0 +1,5 @@
+# local-dev embedding provider only (tests/eval on SYNTHETIC data). Not installed
+# in the production image: production uses NMR_EMBEDDING_PROVIDER=remote (our
+# self-hosted TEI on the droplet).
+-r requirements.txt
+sentence-transformers>=3.0

@@ -1,0 +1,106 @@
+# NMR staging gate: a throwaway copy of NMR on the lab, its own compose project.
+#
+#   scripts/gate.sh            (or: make gate)
+#
+# Standalone on purpose. It does not extend ../../docker-compose.yml, because
+# that file pins container_name (nmr_v2_*), reads .env and mounts the live
+# postgres volume. Nothing here shares a name, port, network or volume with
+# the live lab stack or staging 8788:
+#   - project name comes from scripts/gate.sh (nmr-gate-<pid>)
+#   - postgres has NO host port and keeps its data on tmpfs (no volume at all)
+#   - backend publishes only 127.0.0.1:${NMR_GATE_PORT:-18110}
+#   - every secret is a throwaway gate-only literal, never the Keychain or .env
+# NMR_GATE_TREE is gate.sh's snapshot of the tree under test (git-tracked and
+# untracked-not-ignored files only, so .env and node_modules never get in).
+# NMR_GATE_HARNESS is the checkout that holds the gate scripts (this one).
+
+name: ${NMR_GATE_PROJECT:-nmr-gate}
+
+x-gate-env: &gate-env
+  ENVIRONMENT: gate
+  SECRET_KEY: ${NMR_GATE_SECRET_KEY:?}
+  DEFAULT_ADMIN_USERNAME: admin
+  DEFAULT_ADMIN_EMAIL: admin@example.com
+  DEFAULT_ADMIN_PASSWORD: GateDemoAdmin123!
+  NMR_AGENT_SECRET: ${NMR_GATE_AGENT_SECRET:?}
+  NMR_RAG_GENERATE: "off"
+  NMR_EMBEDDING_URL: ""
+  NMR_EMBEDDING_PROVIDER: hash
+  NMR_RAG_LOG_PATH: /tmp/rag.jsonl
+  NMR_BACKUP_STATUS_PATH: /tmp/backup-status.json
+  APP_TIMEZONE: America/New_York
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: gate-only-db-password
+      POSTGRES_DB: nmr_v2
+      NMR_APP_DB_PASSWORD: gate-only-app-db-password
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ${NMR_GATE_HARNESS}/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nmr_v2"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build:
+      context: ${NMR_GATE_TREE}/backend
+    image: nmr-gate-backend:${NMR_GATE_TAG:-local}
+    ports:
+      - "127.0.0.1:${NMR_GATE_PORT:-18110}:8000"
+    environment:
+      <<: *gate-env
+      DATABASE_URL: postgresql://postgres:gate-only-db-password@postgres:5432/nmr_v2
+      MIGRATION_DATABASE_URL: postgresql://postgres:gate-only-db-password@postgres:5432/nmr_v2
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  # Runs the seed, the end-to-end flow, the forecast invariants and pytest.
+  # Same backend source as the image under test, plus the MCP client deps
+  # the suite imports.
+  runner:
+    build:
+      context: ${NMR_GATE_TREE}/backend
+      dockerfile: ${NMR_GATE_HARNESS}/ops/gate/Dockerfile.runner
+    image: nmr-gate-runner:${NMR_GATE_TAG:-local}
+    profiles: ["run"]
+    environment:
+      <<: *gate-env
+      # Pytest fixture secrets are allowed only when ENVIRONMENT=test.
+      # The backend under test stays ENVIRONMENT=gate.
+      ENVIRONMENT: test
+      NMR_GATE_STRICT_MIGRATION_CHECK: "1"
+      NMR_API_BASE_URL: http://backend:8000
+      DATABASE_URL: postgresql://postgres:gate-only-db-password@postgres:5432/nmr_v2
+      TEST_DATABASE_URL: postgresql://postgres:gate-only-db-password@postgres:5432/nmr_v2_test
+      PARSE_PIPELINE_ROOT: /pipeline
+      PARSE_PRIVACY_ROOT: /tmp/nmr-gate-privacy
+      # Pinned egress writes job locks beside PARSE_SQLITE. Keep that off the
+      # read-only pipeline mount.
+      PARSE_SQLITE: /tmp/nmr-gate-privacy/checkpoints.sqlite
+      # Throwaway Fernet key. The pinned vault refuses to seal without one.
+      PARSE_VAULT_KEY: ${NMR_GATE_VAULT_KEY:?}
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      # The suite reads repo-relative paths (mcp-server/, scripts/) and
+      # backend/.dockerignore drops tests/ from the image, so pytest runs
+      # from a read-only mount of the snapshot at /repo.
+      - ${NMR_GATE_TREE}:/repo:ro
+      - ${NMR_GATE_PIPELINE}:/pipeline:ro
+      - ${NMR_GATE_HARNESS}/scripts/gate_flow.py:/gate/gate_flow.py:ro
+      - ${NMR_GATE_HARNESS}/scripts/forecast_smoke.py:/gate/forecast_smoke.py:ro
+    depends_on:
+      backend:
+        condition: service_healthy

@@ -1,0 +1,6 @@
+# path<TAB>detector. Fixture connection strings and a URL with an embedded
+# test password. Not live credentials.
+backend/tests/test_privacy_status.py	URI
+backend/tests/test_ollama_docker_host.py	URI
+backend/tests/test_startup_db_retry.py	Postgres
+ops/gate/docker-compose.gate.yml	Postgres

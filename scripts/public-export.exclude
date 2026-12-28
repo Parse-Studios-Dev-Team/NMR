@@ -1,0 +1,24 @@
+# Paths that stay in the lab tree and are omitted from a public export.
+docker-compose.lab.yml
+scripts/nmr-up.sh
+scripts/mac-backup-pin-runbook.sh
+mcp-server/bin/_louis-gate-env
+mcp-server/bin/run-stdio-louis
+mcp-server/bin/run-stdio-louis-masked
+mcp-server/bin/run-stdio-coordinator
+mcp-server/bin/seed-louis-vault
+scripts/install-forecast-smoke-agent.sh
+docs/DROPLET-PLAN.md
+deploy/droplet/
+docs/testing/outside-tester-brief.md
+docs/ops/staging-gate.md
+docs/internal/
+design/AGENT_HANDOFF.md
+DECISIONS.md
+HOUSEHOLD.md
+**/HOUSEHOLD.md
+.github
+.depot
+.cursor
+.cursor/
+docs/samples/nmr-354-*

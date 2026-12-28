@@ -1,0 +1,12 @@
+title = "NMR public export"
+
+[extend]
+useDefault = true
+
+# The published example is a startup placeholder, and the debt test uses a
+# fixed idempotency key. Neither is a live credential.
+[allowlist]
+regexes = [
+  '''REPLACE_ME_[A-Z0-9_]+''',
+  '''student-click-1''',
+]

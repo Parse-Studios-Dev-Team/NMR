@@ -1,0 +1,4 @@
+# path<TAB>term
+# Household terms and their allow rules live in the gitignored
+# public-export.denylist.local. This file does not exempt the scanner,
+# itself, or the export tests.

@@ -1,0 +1,13 @@
+# Sourced by MCP stdio launchers. Loads only NMR-V2 Langfuse key names.
+# Never prints a value. Missing file is a no-op. Safe to source more than once.
+_LANGFUSE_ENV="${LANGFUSE_PROJECTS_ENV:-$HOME/parse-dev/langchain-poc/langfuse-projects.env}"
+if [[ -f "$_LANGFUSE_ENV" ]]; then
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    case "$line" in
+      NMRV2_LANGFUSE_PUBLIC_KEY=*|NMRV2_LANGFUSE_SECRET_KEY=*|NMRV2_LANGFUSE_HOST=*|NMRV2_PROJECT_ID=*)
+        export "$line"
+        ;;
+    esac
+  done < "$_LANGFUSE_ENV"
+fi
+unset _LANGFUSE_ENV
